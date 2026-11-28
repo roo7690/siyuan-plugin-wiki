@@ -112,6 +112,16 @@ pnpm build
 
 Le build de production génère le plugin dans `dist/` et `package.zip`.
 
+## Dépôt GitHub et place de marché
+
+Les sources sont publiées dans le dépôt public `roo7690/siyuan-plugin-wiki` par la CLI GitHub (`gh auth login` une fois), depuis un clone temporaire : aucun dépôt Git n’est créé dans ce dossier.
+
+```sh
+make update-repo MSG="…"         # met à jour le dépôt GitHub avec les sources actuelles, sans release
+make release                     # mise à jour du dépôt + release v<version> avec package.zip
+make propose BAZAAR_CONFIRM=1    # PR vers siyuan-note/bazaar (attestations : scripts/bazaar-pr.md)
+```
+
 ## Déploiement dans un conteneur SiYuan
 
 Depuis la racine du dépôt, pousser le build dans le répertoire des plugins du conteneur :
