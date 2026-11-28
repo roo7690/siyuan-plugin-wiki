@@ -1,0 +1,53 @@
+{
+  "name": "siyuan-plugin-wiki",
+  "author": "Roosevelt Sonfack",
+  "url": "https://github.com/roo7690/siyuan-plugin-wiki",
+  "version": "0.1.0",
+  "minAppVersion": "3.8.12",
+  "kernels": [
+    "windows",
+    "linux",
+    "darwin",
+    "ios",
+    "android",
+    "harmony",
+    "docker",
+    "all"
+  ],
+  "backends": [
+    "windows",
+    "linux",
+    "darwin",
+    "ios",
+    "android",
+    "harmony",
+    "docker",
+    "all"
+  ],
+  "frontends": [
+    "desktop",
+    "browser-desktop"
+  ],
+  "disabledInPublish": false,
+  "displayName": {
+    "default": "Wiki",
+    "zh-CN": "维基"
+  },
+  "description": {
+    "default": "Turn SiYuan into a wiki: named document versions, shared metadata stored in databases, and a database explorer.",
+    "zh-CN": "将思源笔记变成维基：命名文档版本、存储在数据库中的共享元数据，以及数据库浏览器。"
+  },
+  "readme": {
+    "default": "README.md",
+    "zh-CN": "README.zh-CN.md"
+  },
+  "icon": "icon.png",
+  "preview": "preview.png",
+  "keywords": [
+    "wiki",
+    "document versions",
+    "versioning",
+    "database",
+    "metadata"
+  ]
+}

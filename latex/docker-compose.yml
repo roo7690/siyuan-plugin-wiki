@@ -1,0 +1,28 @@
+# LaTeX compilation service for the SiYuan Wiki plugin.
+# It joins SiYuan's Docker network and is never published on a host port:
+# the plugin reaches it through SiYuan's kernel (/api/network/forwardProxy) at http://latex:8080.
+services:
+  latex:
+    build:
+      context: .
+      args:
+        # latest = full TeX Live (~5 GB, every package, like Overleaf); latest-medium is much smaller.
+        TEXLIVE_TAG: ${TEXLIVE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      LATEX_TOKEN: ${LATEX_TOKEN:?Set LATEX_TOKEN (shared with the plugin settings)}
+      LATEX_TIMEOUT_MS: ${LATEX_TIMEOUT_MS:-60000}
+      LATEX_CONCURRENCY: ${LATEX_CONCURRENCY:-2}
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    mem_limit: 2g
+    cpus: 2
+    networks:
+      siyuan:
+        aliases: [latex]
+
+networks:
+  siyuan:
+    external: true
+    name: ${SIYUAN_NETWORK:?Set SIYUAN_NETWORK to the Docker network of the SiYuan container}
