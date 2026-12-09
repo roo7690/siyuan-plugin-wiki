@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+* PDF (LaTeX) pages: **PDF** button to download the last successfully compiled PDF, named after the page.
+
 ## 0.1.0
 
 * Named document versions: create a version from any page (the first one names the current and the new version), switch versions, and show only the active version in the file explorer.

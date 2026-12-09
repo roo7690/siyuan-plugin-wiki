@@ -2,7 +2,7 @@
   "name": "siyuan-plugin-wiki",
   "author": "Roosevelt Sonfack",
   "url": "https://github.com/roo7690/siyuan-plugin-wiki",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "3.8.12",
   "kernels": [
     "windows",

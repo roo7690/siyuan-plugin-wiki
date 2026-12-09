@@ -90,6 +90,7 @@
   "latexProblems": "问题",
   "latexShowLog": "日志",
   "latexOpenInOverleaf": "在 Overleaf 中打开（新项目）",
+  "latexDownloadPdf": "下载 PDF",
   "latexDownloadZip": "下载项目（.zip）",
   "latexImportZip": "导入 Overleaf 项目（.zip）",
   "latexImportConfirm": "页面源码将被导入的项目替换。将向思源资源添加 {images} 张图片，并合并 {entries} 条参考文献。如需保留当前内容，请先创建版本。",

@@ -90,6 +90,7 @@
   "latexProblems": "Problems",
   "latexShowLog": "Log",
   "latexOpenInOverleaf": "Open in Overleaf (new project)",
+  "latexDownloadPdf": "Download the PDF",
   "latexDownloadZip": "Download the project (.zip)",
   "latexImportZip": "Import an Overleaf project (.zip)",
   "latexImportConfirm": "The page source will be replaced by the imported project. {images} images will be added to SiYuan assets and {entries} bibliography entries merged. Create a version first to keep the current one.",

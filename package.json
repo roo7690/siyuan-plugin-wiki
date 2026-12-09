@@ -1,6 +1,6 @@
 {
   "name": "siyuan-plugin-wiki",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Wiki plugin for SiYuan: named document versions, shared metadata stored in databases, and a database explorer.",
   "main": "dist/index.js",
   "scripts": {

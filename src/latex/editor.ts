@@ -47,6 +47,8 @@ export class LatexEditor {
     readonly root: HTMLElement;
     private view: EditorView | null = null;
     private pdf: PdfView | null = null;
+    /** Last successfully compiled PDF (shown in the preview), for download. */
+    private lastPdf: Uint8Array | null = null;
     private page: LatexPageData | null = null;
     private saved = "";
     private saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -73,6 +75,7 @@ export class LatexEditor {
                 </select>
                 <button class="b3-button b3-button--outline" data-bib><svg><use xlink:href="#iconQuote"></use></svg><span>${escapeHtml(tr("latexBibliography"))}</span></button>
                 <button class="b3-button b3-button--outline" data-image><svg><use xlink:href="#iconImage"></use></svg><span>${escapeHtml(tr("latexImage"))}</span></button>
+                <button class="b3-button b3-button--outline" data-download-pdf disabled title="${escapeHtml(tr("latexDownloadPdf"))}" aria-label="${escapeHtml(tr("latexDownloadPdf"))}"><svg><use xlink:href="#iconDownload"></use></svg><span>PDF</span></button>
                 <button class="b3-button b3-button--outline" data-overleaf><svg><use xlink:href="#iconUpload"></use></svg><span>Overleaf</span></button>
             </div>
             <div class="wiki-latex__body">
@@ -93,6 +96,7 @@ export class LatexEditor {
         this.root.querySelector("[data-image]")!.addEventListener("click", () => openImageDialog({
             tr, api: options.api, onPick: path => this.insert(graphicsCommand(path)),
         }));
+        this.root.querySelector("[data-download-pdf]")!.addEventListener("click", () => this.downloadPdf());
         this.root.querySelector("[data-overleaf]")!.addEventListener("click", event => this.openOverleafMenu(event as MouseEvent));
         options.host.append(this.root);
         this.pdf = new PdfView(this.root.querySelector(".wiki-latex__preview")!, options.workerSrc);
@@ -111,6 +115,7 @@ export class LatexEditor {
         if (this.destroyed) return;
         if (cached) {
             this.lastHash = cached.hash;
+            this.setPdf(cached.pdf);
             await this.pdf?.show(cached.pdf);
         } else {
             this.pdf?.clear(this.options.tr(this.options.configured() ? "latexNotCompiled" : "latexNotConfigured"));
@@ -271,6 +276,7 @@ export class LatexEditor {
             this.showProblems(result.errors, result.log);
             if (result.ok && result.pdf) {
                 this.lastHash = result.hash;
+                this.setPdf(result.pdf);
                 await this.pdf?.show(result.pdf);
                 this.setStatus(this.options.tr("latexCompiled").replace("{seconds}", (result.durationMs / 1000).toFixed(1)));
                 if (!this.options.readOnly) {
@@ -386,10 +392,23 @@ export class LatexEditor {
     }
 
     private async downloadZip() {
-        const zip = await this.projectZip();
+        this.download(await this.projectZip(), "application/zip", "zip");
+    }
+
+    private setPdf(pdf: Uint8Array) {
+        this.lastPdf = pdf;
+        this.root.querySelector<HTMLButtonElement>("[data-download-pdf]")!.disabled = false;
+    }
+
+    /** The PDF shown in the preview (last successful compile), named after the page. */
+    private downloadPdf() {
+        if (this.lastPdf) this.download(this.lastPdf, "application/pdf", "pdf");
+    }
+
+    private download(data: Uint8Array, type: string, extension: string) {
         const link = document.createElement("a");
-        link.href = URL.createObjectURL(new Blob([zip as BlobPart], {type: "application/zip"}));
-        link.download = `${this.fileName()}.zip`;
+        link.href = URL.createObjectURL(new Blob([data as BlobPart], {type}));
+        link.download = `${this.fileName()}.${extension}`;
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 10000);
     }

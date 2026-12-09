@@ -18,7 +18,7 @@ test("bibliography form entries produce BibTeX that parses back", () => {
         {key: "odd", type: "misc", fields: {title: "Unbalanced } brace {", note: "x"}},
     ];
     const bib = m.toBibtex(entries);
-    assert.match(bib, /@book\{knuth84,\n  author = \{Donald \{Knuth\}\}/);
+    assert.match(bib, /@book\{knuth84,\n {2}author = \{Donald \{Knuth\}\}/);
     assert.ok(!bib.includes("url ="), "empty fields are omitted");
     const parsed = m.parseBibtex(bib);
     assert.equal(parsed.length, 2);

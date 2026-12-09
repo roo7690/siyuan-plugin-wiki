@@ -22,6 +22,7 @@ Les versions sont des documents SiYuan distincts, regroupés par une identité s
 
 * **Nouvelle page PDF (LaTeX)**, dans le menu d’un carnet ou d’une page de l’explorateur, crée une page qui est un seul élément : un éditeur LaTeX à gauche et le PDF compilé à droite. Elle se versionne comme toute page.
 * Recompilation automatique après une pause de frappe (ou **Compiler**, Ctrl/Cmd+Entrée). Les erreurs sont listées avec leur ligne ; un clic y mène.
+* **PDF** (bouton de téléchargement) : enregistre le PDF affiché, celui de la dernière compilation réussie, sous le titre de la page.
 * **Bibliographie** : un formulaire (ou un collage BibTeX) génère `references.bib`. Utiliser `\bibliography{references}` ou `\addbibresource{references.bib}`.
 * **Image** : choisie parmi les assets SiYuan, ou envoyée dans les assets ; insérée en `\includegraphics{assets/…}`.
 * **Overleaf** (sans abonnement) : *Ouvrir dans Overleaf* crée un nouveau projet Overleaf complet (images et bibliographie comprises) ; *Télécharger le projet* produit le même zip ; *Importer un projet Overleaf* reprend un zip « Download source » (fichiers `\input` intégrés, images ajoutées aux assets, `.bib` fusionnés).
@@ -112,23 +113,6 @@ pnpm build
 
 Le build de production génère le plugin dans `dist/` et `package.zip`.
 
-## Dépôt GitHub et place de marché
+## Installation manuelle
 
-Les sources sont publiées dans le dépôt public `roo7690/siyuan-plugin-wiki` par la CLI GitHub (`gh auth login` une fois), depuis un clone temporaire : aucun dépôt Git n’est créé dans ce dossier.
-
-```sh
-make update-repo MSG="…"         # met à jour le dépôt GitHub avec les sources actuelles, sans release
-make release                     # mise à jour du dépôt + release v<version> avec package.zip
-make propose BAZAAR_CONFIRM=1    # PR vers siyuan-note/bazaar (attestations : scripts/bazaar-pr.md)
-```
-
-## Déploiement dans un conteneur SiYuan
-
-Depuis la racine du dépôt, pousser le build dans le répertoire des plugins du conteneur :
-
-```sh
-docker context create siyuan-prod --docker "host=ssh://<utilisateur>@<serveur>"
-make push SIYUAN_CONTAINER=<nom-ou-id> DOCKER_CONTEXT=siyuan-prod
-```
-
-Le contexte SSH se crée une seule fois; la cible construit localement le plugin puis le copie via le contexte Docker distant. Omettre `DOCKER_CONTEXT` utilise le contexte Docker courant. L’espace de travail SiYuan est supposé être `/siyuan/workspace`; pour un autre chemin, préciser `SIYUAN_WORKSPACE=/chemin/workspace`.
+Hors place de marché : copier le contenu de `dist/` (après `pnpm build`) dans `<espace de travail SiYuan>/data/plugins/siyuan-plugin-wiki/`, puis recharger le plugin ou redémarrer SiYuan. Pour une mise à jour, augmenter `version` dans `plugin.json` et `package.json` et ajouter une section au CHANGELOG ; chaque release publie `package.zip`.
